@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Sajaroh Cinta">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SAJAROH CINTA</title>
-<script src="html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
 <style>
 @font-face{font-family:"Poppins";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-300-normal.woff2) format("woff2")}
 @font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
@@ -390,10 +390,10 @@ el("foto").addEventListener("change", function(e){
 ["zoom","px","py"].forEach(function(id){ el(id).addEventListener("input", gambarLatar); });
 
 /* ---------- Rekap ---------- */
-var GOOGLE_URL = "https://script.google.com/macros/s/AKfycbxF5Ss80q3F1SxkqU_3cEXzrfYvMc-pFpoMf96dXiUaD9kwgetn6M6h_reiEZnVUyCRNg/exec"; // link Google Sheets (Apps Script) yang sudah tertanam
+var GOOGLE_URL = "https://script.google.com/macros/s/AKfycbxF5Ss80q3F1SxkqU_3cEXzrfYvMc-pFpoMf96dXiUaD9kwgetn6M6h_reiEZnVUyCRNg/exec"; // URL Apps Script terbaru
 function urlGoogle(){
   var u = "";
-  try { u = localStorage.getItem("sajarohGoogleUrl") || ""; } catch(e){}
+  try { u = localStorage.getItem("sajarohGoogleUrl_v2") || ""; } catch(e){}
   return u || GOOGLE_URL;
 }
 function simpanUrl(){
@@ -401,7 +401,7 @@ function simpanUrl(){
   if(u && u.indexOf("https://script.google.com/") !== 0){
     alert("Link harus diawali https://script.google.com/ dan berakhir /exec"); return;
   }
-  try { localStorage.setItem("sajarohGoogleUrl", u); } catch(e){}
+  try { localStorage.setItem("sajarohGoogleUrl_v2", u); } catch(e){}
   alert(u ? "Link Google tersimpan." : "Link Google dihapus.");
 }
 function kirimKeGoogle(rec){
